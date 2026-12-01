@@ -1,0 +1,6 @@
+{
+  "name": "Cascadia Brews — Market Expansion DSS",
+  "description": "Executive Decision Support System comparing Washington, Oregon, and Idaho expansion cities using verified U.S. Census Bureau APIs, internal store performance benchmarks, transparent Min-Max scoring, and grounded Gemini AI insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
