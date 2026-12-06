@@ -49,28 +49,28 @@ export const GroupedCriteriaBarChart: React.FC<{
           ))}
         </div>
         {hovered ? (
-          <div className="text-xs font-mono tabular-nums text-[#241712] bg-[#F2EDE4] px-3 py-1 rounded border border-[#E2D9CC]">
+          <div className="text-xs tabular-nums text-[#241712] bg-[#F2EDE4] px-3 py-1 rounded border border-[#E2D9CC]">
             {hovered.cityLabel} · {hovered.criterionLabel}: {hovered.norm.toFixed(1)}/100 ({hovered.rawFormatted}
             {hovered.moeFormatted ? ` ${hovered.moeFormatted}` : ''})
           </div>
         ) : (
           <div className="text-xs text-[#6A5A50]">
-            Hover any bar for raw value, 90% MOE, and normalized score (0–100)
+            Hover any bar for estimate, 90% margin of error, and relative score (0–100)
           </div>
         )}
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         {criterionIds.map((cid) => {
           const def = CRITERIA_BY_ID[cid];
           return (
             <div key={cid} className="border-t border-[#E2D9CC] pt-3 first:border-t-0 first:pt-0">
-              <div className="flex items-baseline justify-between gap-2 mb-2">
-                <span className="text-xs font-medium text-[#241712]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-[#241712]">
                   {def?.label || cid}
                 </span>
-                <span className="text-[11px] font-mono text-[#6A5A50]">
-                  {def?.unit} · {def?.geoLevel === 'place' ? 'Place' : 'County/Combined'}
+                <span className="text-[11px] text-[#6A5A50]">
+                  {def?.unit} · {def?.geoLevel === 'place' ? 'City' : def?.geoLevel === 'internal_external_benchmark' ? 'Store Benchmark' : 'County'}
                 </span>
               </div>
               <div className="space-y-1.5">
@@ -95,12 +95,17 @@ export const GroupedCriteriaBarChart: React.FC<{
                         })
                       }
                       onMouseLeave={() => setHovered(null)}
-                      className="grid grid-cols-[120px_1fr_145px] items-center gap-3 text-xs group cursor-default"
+                      className="grid grid-cols-1 sm:grid-cols-[120px_1fr_148px] items-center gap-1.5 sm:gap-3 text-xs group cursor-default"
                     >
-                      <span className="truncate text-[#4B382F] font-medium">
-                        {rc.city.cityName}
-                      </span>
-                      <div className="h-5 bg-[#F2EDE4] rounded-sm overflow-hidden border border-[#E2D9CC]/70 relative">
+                      <div className="flex items-center justify-between sm:block">
+                        <span className="truncate text-[#4B382F] font-medium">
+                          {rc.city.cityName}
+                        </span>
+                        <span className="sm:hidden tabular-nums text-[11px] text-[#241712]">
+                          {rawStr}
+                        </span>
+                      </div>
+                      <div className="h-4 sm:h-5 bg-[#F2EDE4] rounded-sm overflow-hidden border border-[#E2D9CC]/70 relative">
                         <div
                           className="h-full transition-all duration-150"
                           style={{
@@ -109,7 +114,7 @@ export const GroupedCriteriaBarChart: React.FC<{
                           }}
                         />
                       </div>
-                      <span className="text-right font-mono tabular-nums text-[11px] text-[#241712] whitespace-nowrap">
+                      <span className="hidden sm:block text-right tabular-nums text-[11px] text-[#241712] whitespace-nowrap">
                         {rawStr}
                         {moeStr ? <span className="text-[#6A5A50]"> {moeStr}</span> : null}
                       </span>
@@ -180,7 +185,7 @@ export const InternalMonthlyTrendChart: React.FC<{
           ))}
         </div>
         {hoverIdx !== null && (
-          <div className="text-xs font-mono tabular-nums bg-[#F2EDE4] border border-[#E2D9CC] px-3 py-1 rounded text-[#241712]">
+          <div className="text-xs tabular-nums bg-[#F2EDE4] border border-[#E2D9CC] px-3 py-1 rounded text-[#241712]">
             {allMonths[hoverIdx]} ·{' '}
             {stores
               .map((st) => {
@@ -195,7 +200,7 @@ export const InternalMonthlyTrendChart: React.FC<{
       <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full min-w-[540px] h-auto"
+          className="w-full min-w-[460px] h-auto"
           role="img"
           aria-label="Internal store monthly revenue trend"
         >
@@ -215,7 +220,7 @@ export const InternalMonthlyTrendChart: React.FC<{
                   x={padL - 8}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[#6A5A50] text-[10px] font-mono"
+                  className="fill-[#6A5A50] text-[10px] tabular-nums"
                 >
                   ${Math.round(tick / 1000)}k
                 </text>
@@ -231,7 +236,7 @@ export const InternalMonthlyTrendChart: React.FC<{
                 x={xPos(idx)}
                 y={height - 10}
                 textAnchor="middle"
-                className="fill-[#6A5A50] text-[10px] font-mono"
+                className="fill-[#6A5A50] text-[10px] tabular-nums"
               >
                 {mo}
               </text>
@@ -320,18 +325,26 @@ export const PepCountyTrajectoryChart: React.FC<{
         return (
           <div
             key={rec.city.id}
-            className="p-4 border border-[#E2D9CC] bg-white rounded-lg space-y-2.5"
+            className="p-4 border border-[#E2D9CC] bg-[#FAF7F2]/60 rounded-lg space-y-2.5"
           >
             <div className="flex items-baseline justify-between gap-2">
               <div className="text-sm font-semibold text-[#241712] truncate">
                 {rec.city.cityName}, {rec.city.stateAbbr}
               </div>
-              <div className="font-mono tabular-nums text-xs font-semibold text-[#1E4D3B]">
-                {pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : 'N/A'}
+              <div
+                className={`tabular-nums text-xs font-semibold ${
+                  pct === null
+                    ? 'text-[#6A5A50]'
+                    : pct >= 0
+                    ? 'text-[#1E4D3B]'
+                    : 'text-[#991B1B]'
+                }`}
+              >
+                {pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : 'Unavailable'}
               </div>
             </div>
             <div className="text-[11px] text-[#6A5A50]">
-              County PEP ({first.year}–{last.year}) · {rec.city.counties.map((c) => c.countyName).join(' + ')}
+              County Estimates ({first.year}–{last.year}) · {rec.city.counties.map((c) => c.countyName).join(' + ')}
             </div>
             <div className="flex items-end gap-2 h-16 pt-2">
               {series.map((pt) => {
@@ -350,14 +363,14 @@ export const PepCountyTrajectoryChart: React.FC<{
                       }}
                       title={`${pt.year}: ${formatNumber(pt.pop)}`}
                     />
-                    <span className="text-[10px] font-mono text-[#6A5A50]">
+                    <span className="text-[10px] tabular-nums text-[#6A5A50]">
                       {String(pt.year).slice(-2)}
                     </span>
                   </div>
                 );
               })}
             </div>
-            <div className="text-[11px] font-mono tabular-nums text-[#4B382F] flex justify-between">
+            <div className="text-[11px] tabular-nums text-[#4B382F] flex justify-between">
               <span>{first.year}: {formatNumber(first.pop)}</span>
               <span>{last.year}: {formatNumber(last.pop)}</span>
             </div>

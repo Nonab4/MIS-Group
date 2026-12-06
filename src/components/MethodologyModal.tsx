@@ -73,7 +73,7 @@ export const MethodologyModal: React.FC<{
           <div className="space-y-1">
             <p className="font-semibold text-[#241712]">5. Internal-External Benchmarking &amp; Provisional Status</p>
             <p>
-              Internal store data covers N=2 synthetic stores across 24 months (48 monthly observations). Candidate Rent and Labor indices divide candidate city/county proxies by the mean of existing store markets, and Closest Store Analog uses normalized Euclidean distance across population, household income, and residential rent. When internal workbook data or existing-store Census baselines are absent, rankings are labeled Provisional (External Data Only).
+              Internal store data covers N=2 synthetic stores across 24 months (48 monthly observations). Candidate Rent and Foodservice Earnings indices divide candidate city/county proxies by the mean of existing store markets, and Most Comparable Existing Store uses normalized Euclidean distance across population, household income, and residential rent. When internal workbook data or existing-store Census baselines are absent, rankings are labeled Provisional (External Data Only).
             </p>
           </div>
         </div>

@@ -11,6 +11,7 @@ import {
 } from './server/censusService.ts';
 import {
   explainCalculatedRecommendation,
+  GeminiServiceError,
   suggestCandidateCities,
 } from './server/geminiService.ts';
 import type {
@@ -29,7 +30,10 @@ function extractCensusKey(req: express.Request): string {
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  res.json({
+    ok: true,
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+  });
 });
 
 app.post('/api/census/validate', async (req, res) => {
@@ -79,6 +83,15 @@ app.post('/api/census/city-metrics', async (req, res) => {
 });
 
 app.post('/api/ai/suggest-cities', async (req, res) => {
+  const reqStart = Date.now();
+  const reqAbort = new AbortController();
+  const handleClose = () => {
+    if (!res.writableEnded) {
+      reqAbort.abort();
+    }
+  };
+  res.on('close', handleClose);
+
   try {
     const body = req.body as {
       strategy?: StrategyDefinition;
@@ -90,20 +103,55 @@ app.post('/api/ai/suggest-cities', async (req, res) => {
       res.status(400).json({ error: 'Missing strategy or PNW city catalog.' });
       return;
     }
-    const suggestions = await suggestCandidateCities({
+    const result = await suggestCandidateCities({
       strategy: body.strategy,
       catalog: body.catalog,
       existingSelectedIds: body.existingSelectedIds ?? [],
       internalSummary: body.internalSummary ?? null,
+      signal: reqAbort.signal,
     });
-    res.json({ suggestions });
+    if (res.writableEnded) return;
+    console.log(
+      `[API /api/ai/suggest-cities] status=200 strategy=${body.strategy.id} model=${result.model} count=${result.suggestions.length} durationMs=${Date.now() - reqStart}`
+    );
+    res.json({
+      suggestions: result.suggestions,
+      model: result.model,
+      durationMs: result.durationMs,
+    });
   } catch (err) {
+    const durationMs = Date.now() - reqStart;
+    if (err instanceof GeminiServiceError) {
+      console.error(
+        `[API /api/ai/suggest-cities] status=${err.httpStatus} code=${err.code} durationMs=${durationMs} error=${err.message}`
+      );
+      if (!res.writableEnded) {
+        res.status(err.httpStatus).json({ error: err.message, code: err.code });
+      }
+      return;
+    }
     const message = err instanceof Error ? err.message : 'Gemini city suggestion failed.';
-    res.status(502).json({ error: message });
+    console.error(
+      `[API /api/ai/suggest-cities] status=502 code=UPSTREAM_ERROR durationMs=${durationMs} error=${message}`
+    );
+    if (!res.writableEnded) {
+      res.status(502).json({ error: message, code: 'UPSTREAM_ERROR' });
+    }
+  } finally {
+    res.off('close', handleClose);
   }
 });
 
 app.post('/api/ai/explain-recommendation', async (req, res) => {
+  const reqStart = Date.now();
+  const reqAbort = new AbortController();
+  const handleClose = () => {
+    if (!res.writableEnded) {
+      reqAbort.abort();
+    }
+  };
+  res.on('close', handleClose);
+
   try {
     const body = req.body as {
       strategy?: StrategyDefinition;
@@ -114,16 +162,42 @@ app.post('/api/ai/explain-recommendation', async (req, res) => {
       res.status(400).json({ error: 'Missing strategy or calculated scoring payload.' });
       return;
     }
-    const explanation = await explainCalculatedRecommendation({
+    const result = await explainCalculatedRecommendation({
       strategy: body.strategy,
       scoring: body.scoring,
       internalData: body.internalData ?? null,
+      signal: reqAbort.signal,
     });
-    res.json({ explanation });
+    if (res.writableEnded) return;
+    console.log(
+      `[API /api/ai/explain-recommendation] status=200 strategy=${body.strategy.id} model=${result.model} durationMs=${Date.now() - reqStart}`
+    );
+    res.json({
+      explanation: result.explanation,
+      model: result.model,
+      durationMs: result.durationMs,
+    });
   } catch (err) {
+    const durationMs = Date.now() - reqStart;
+    if (err instanceof GeminiServiceError) {
+      console.error(
+        `[API /api/ai/explain-recommendation] status=${err.httpStatus} code=${err.code} durationMs=${durationMs} error=${err.message}`
+      );
+      if (!res.writableEnded) {
+        res.status(err.httpStatus).json({ error: err.message, code: err.code });
+      }
+      return;
+    }
     const message =
       err instanceof Error ? err.message : 'Gemini recommendation briefing failed.';
-    res.status(502).json({ error: message });
+    console.error(
+      `[API /api/ai/explain-recommendation] status=502 code=UPSTREAM_ERROR durationMs=${durationMs} error=${message}`
+    );
+    if (!res.writableEnded) {
+      res.status(502).json({ error: message, code: 'UPSTREAM_ERROR' });
+    }
+  } finally {
+    res.off('close', handleClose);
   }
 });
 

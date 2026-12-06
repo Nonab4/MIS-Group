@@ -6,6 +6,7 @@ import {
   EyeOff,
   FileSpreadsheet,
   KeyRound,
+  Lock,
   RefreshCw,
   Upload,
 } from 'lucide-react';
@@ -79,12 +80,32 @@ export const Step1Connection: React.FC<Step1Props> = ({
         </div>
         <button
           type="button"
+          disabled={!censusValidated}
+          aria-disabled={!censusValidated}
+          title={
+            !censusValidated
+              ? 'Validate your Census API key to unlock Steps 2–6'
+              : undefined
+          }
           onClick={onNextStep}
-          className="px-4 py-2 text-sm font-medium rounded-lg bg-[#1E4D3B] text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
+          className="px-4 py-2 text-sm font-medium rounded-lg bg-[#1E4D3B] text-white hover:bg-[#163A2C] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 self-start md:self-auto inline-flex items-center gap-1.5 cursor-pointer"
         >
+          {!censusValidated && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
           Continue to Strategy
         </button>
       </div>
+
+      {!censusValidated && (
+        <div
+          role="status"
+          className="px-4 py-2.5 rounded-lg border border-[#B45309]/30 bg-[#FFFBEB] text-xs text-[#92400E] flex items-center gap-2"
+        >
+          <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>
+            Census API key validation is required before accessing Steps 2–6.
+          </span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* Left: U.S. Census Bureau API Connection */}
@@ -204,13 +225,24 @@ export const Step1Connection: React.FC<Step1Props> = ({
               {censusError && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-lg border border-[#B91C1C]/35 bg-[#FEF2F2] text-xs text-[#991B1B] flex items-start gap-2.5"
+                  className="p-3.5 rounded-lg border border-[#B91C1C]/35 bg-[#FEF2F2] text-xs text-[#991B1B] flex items-start justify-between gap-3"
                 >
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold">Census Connection Error</p>
-                    <p className="mt-0.5">{censusError}</p>
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold">Census Validation Failed</p>
+                      <p className="mt-0.5">{censusError}</p>
+                    </div>
                   </div>
+                  {censusKey.trim().length > 0 && !validatingCensus && (
+                    <button
+                      type="button"
+                      onClick={onValidateCensus}
+                      className="px-2.5 py-1 rounded-md border border-[#B91C1C]/35 bg-white text-[#991B1B] hover:bg-[#FEE2E2] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Retry Validation
+                    </button>
+                  )}
                 </div>
               )}
 

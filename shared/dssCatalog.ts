@@ -8,7 +8,7 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   {
     id: 'median_hh_income',
     label: 'Median Household Income',
-    shortLabel: 'Med. HH Income',
+    shortLabel: 'Household Income',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP03_0062E / DP03_0062M',
     reportingPeriod: '2020–2024',
@@ -23,8 +23,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'bachelors_pct',
-    label: "Bachelor's Degree or Higher (%)",
-    shortLabel: "Bachelor's+ %",
+    label: 'College-Educated Residents',
+    shortLabel: 'College Education',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP02_0068PE / DP02_0068PM',
     reportingPeriod: '2020–2024',
@@ -55,8 +55,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'target_population_fit',
-    label: 'Mid-Sized Population Target Fit',
-    shortLabel: 'Mid-Size Fit',
+    label: 'Target Population Range Fit',
+    shortLabel: 'Target Population Fit',
     dataset: 'ACS 5-Year Data Profiles (Derived)',
     variableCode: 'DP05_0001E / DP05_0001M',
     reportingPeriod: '2020–2024',
@@ -72,8 +72,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'non_overlapping_pop_growth',
-    label: '5-Year City Population Growth (Non-Overlapping)',
-    shortLabel: 'Pop Growth (5Y)',
+    label: '5-Year City Population Growth',
+    shortLabel: '5-Year City Growth',
     dataset: 'ACS 5-Year Data Profiles (2015–19 vs 2020–24)',
     variableCode: 'DP05_0001E (2019 vs 2024)',
     reportingPeriod: '2015–2019 vs 2020–2024',
@@ -89,8 +89,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'drove_alone_pct',
-    label: 'Car, Truck, or Van — Drove Alone (%)',
-    shortLabel: 'Drove Alone %',
+    label: 'Solo Car Commuter Share',
+    shortLabel: 'Solo Commuters',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP03_0019PE / DP03_0019PM',
     reportingPeriod: '2020–2024',
@@ -106,8 +106,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'commuter_workers_base',
-    label: 'Working Commuter Base (Workers 16+)',
-    shortLabel: 'Commuter Base',
+    label: 'Working Commuter Pool',
+    shortLabel: 'Commuter Pool',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP03_0018E / DP03_0018M',
     reportingPeriod: '2020–2024',
@@ -123,7 +123,7 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'mean_commute_min',
-    label: 'Mean Travel Time to Work',
+    label: 'Average Commute Time',
     shortLabel: 'Commute Time',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP03_0025E / DP03_0025M',
@@ -140,8 +140,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'median_gross_rent',
-    label: 'Median Gross Rent (Residential Proxy)',
-    shortLabel: 'Res. Rent Proxy',
+    label: 'Residential Rent Cost Proxy',
+    shortLabel: 'Rent Cost Proxy',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP04_0134E / DP04_0134M',
     reportingPeriod: '2020–2024',
@@ -157,7 +157,7 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'median_age',
-    label: 'Median Population Age',
+    label: 'Median Resident Age',
     shortLabel: 'Median Age',
     dataset: 'ACS 5-Year Data Profiles',
     variableCode: 'DP05_0018E / DP05_0018M',
@@ -173,8 +173,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'coffee_bars_per_10k',
-    label: 'Coffee & Snack Bars per 10k County Residents',
-    shortLabel: 'Competitors / 10k',
+    label: 'Coffee & Snack Bar Density',
+    shortLabel: 'Coffee Shop Density',
     dataset: 'County Business Patterns (CBP) + County Pop',
     variableCode: 'ESTAB (NAICS 722515) / County POP',
     reportingPeriod: '2023 CBP / 2020–2024 Pop',
@@ -190,8 +190,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'qwi_foodservice_earnings',
-    label: 'Foodservice Monthly Earnings (QWI EarnS)',
-    shortLabel: 'Labor EarnS (Mo)',
+    label: 'Foodservice Earnings',
+    shortLabel: 'Foodservice Earnings',
     dataset: 'Quarterly Workforce Indicators (LEHD)',
     variableCode: 'EarnS (NAICS 7225)',
     reportingPeriod: 'Latest Available Quarter',
@@ -207,8 +207,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'pep_county_pop_growth',
-    label: 'County Population Growth (PEP)',
-    shortLabel: 'County PEP Growth',
+    label: 'Regional County Growth',
+    shortLabel: 'County Growth',
     dataset: 'Population Estimates Program (PEP)',
     variableCode: 'POP (2020 vs 2023)',
     reportingPeriod: '2020–2023',
@@ -224,7 +224,7 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'internal_rent_ratio',
-    label: 'Rent Cost Index vs. Existing Stores',
+    label: 'Rent Index vs. Existing Stores',
     shortLabel: 'Rent vs. Stores',
     dataset: 'Internal Workbook + ACS DP04_0134E',
     variableCode: 'City Rent / Mean Store-City Rent',
@@ -242,8 +242,8 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
   },
   {
     id: 'internal_labor_ratio',
-    label: 'Labor Earnings Index vs. Existing Stores',
-    shortLabel: 'Labor vs. Stores',
+    label: 'Wage Index vs. Existing Stores',
+    shortLabel: 'Wages vs. Stores',
     dataset: 'Internal Workbook + QWI EarnS',
     variableCode: 'County EarnS / Mean Store-County EarnS',
     reportingPeriod: 'Latest QWI vs Store Counties',
@@ -253,7 +253,7 @@ export const CRITERIA_CATALOG: CriterionDefinition[] = [
     hasMoe: false,
     isProxy: true,
     proxyDisclosure:
-      'BENCHMARK PROXY: Compares candidate county foodservice EarnS against Cascadia Brews existing store counties (N=2 stores).',
+      'BENCHMARK PROXY: Compares candidate county Foodservice Earnings (QWI NAICS 7225) against Cascadia Brews existing store counties (N=2 stores).',
     businessContext:
       'Benchmarks regional wage pressure directly against existing store labor economics.',
     requiresWorkbook: true,
@@ -268,11 +268,11 @@ export const STRATEGIES: StrategyDefinition[] = [
   {
     id: 'third_wave_flagship',
     name: 'Third-Wave Flagship',
-    tagline: 'High-margin experiential cafés in affluent, educated urban/suburban markets',
+    tagline: 'Premium café experiences in affluent, educated urban and suburban markets.',
     thesis:
-      'Prioritizes household income and college-educated demographics that sustain premium pour-over menus, seasonal craft beverages, and café dwell time.',
+      'Prioritizes markets with strong purchasing power, favorable target demographics, and growth potential to support premium coffee offerings and higher profit margins.',
     internalAlignmentNote:
-      'Benchmarks against high-ticket, margin-resilient store economics while monitoring urban occupancy and saturation pressure.',
+      'Compare available historical transaction values, profit margins, and occupancy costs to assess the financial considerations of premium café expansion.',
     defaultPopulationBand: { min: 50000, max: 500000 },
     defaultCriteria: [
       {
@@ -320,11 +320,11 @@ export const STRATEGIES: StrategyDefinition[] = [
   {
     id: 'commuter_drive_thru',
     name: 'Commuter Drive-Thru Blitz',
-    tagline: 'High transaction volume along car-commuting corridors with low rent & labor costs',
+    tagline: 'High-volume drive-thru operations along commuter corridors with disciplined operating costs.',
     thesis:
-      'Targets heavily car-dependent commuter workforces where repeat morning drive-thru volume pairs with lower real-estate and labor cost pressure.',
+      'Prioritizes markets with high solo-driving commuter concentration and moderated rent and wage proxies to support repeat morning throughput and protect store margins.',
     internalAlignmentNote:
-      'Directly addresses margin compression risk observed when high revenue meets elevated occupancy and labor costs.',
+      'Compare available historical revenue, transaction counts, labor expense ratios, and occupancy costs to evaluate how high-volume formats manage margin pressure.',
     defaultPopulationBand: { min: 30000, max: 250000 },
     defaultCriteria: [
       {
@@ -372,11 +372,11 @@ export const STRATEGIES: StrategyDefinition[] = [
   {
     id: 'white_space_fortress',
     name: 'White-Space Fortress',
-    tagline: 'Underserved mid-sized regional markets with low competition and low fixed costs',
+    tagline: 'Underserved mid-sized regional markets with lower coffee-shop density and controlled fixed costs.',
     thesis:
-      'Focuses on mid-sized Pacific Northwest regional centers with lower coffee-bar saturation, disciplined rent and wage baselines, and steady growth.',
+      'Prioritizes mid-sized Pacific Northwest hubs within an adjustable population range where lower county coffee-shop saturation, affordable rent proxies, and steady growth support early market positioning.',
     internalAlignmentNote:
-      'Uses an adjustable mid-sized population target band alongside internal rent/labor benchmarks to avoid high-burn metro competition.',
+      'Compare available historical occupancy costs, labor ratios, operating margins, and seasonal revenue trends to assess breakeven resilience in regional markets.',
     defaultPopulationBand: { min: 25000, max: 150000 },
     defaultCriteria: [
       {
@@ -393,7 +393,7 @@ export const STRATEGIES: StrategyDefinition[] = [
         polarity: 'target_band',
         weight: 20,
         relevanceNote:
-          'Rewards cities within the team-adjustable mid-sized target band (default 25k–150k).',
+          'Rewards cities within the adjustable mid-sized target population range (default 25k–150k).',
       },
       {
         criterionId: 'median_gross_rent',

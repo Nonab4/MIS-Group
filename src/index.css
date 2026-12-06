@@ -40,3 +40,51 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.pop-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.pop-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #1E4D3B;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(36, 23, 18, 0.28);
+  cursor: grab;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.pop-range-input::-webkit-slider-thumb:hover {
+  background-color: #163A2C;
+  transform: scale(1.08);
+}
+
+.pop-range-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.pop-range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #1E4D3B;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(36, 23, 18, 0.28);
+  cursor: grab;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.pop-range-input::-moz-range-thumb:hover {
+  background-color: #163A2C;
+  transform: scale(1.08);
+}
+

@@ -223,7 +223,7 @@ function computeCityInternalBenchmark(
       ? Number((candIncome / meanStoreIncome).toFixed(2))
       : null;
 
-  // Closest existing store market analog by normalized Euclidean distance on Population + Income + Rent
+  // Most comparable existing store by normalized Euclidean distance on Population + Income + Rent
   let closestStore = storeEntries[0];
   let bestDist = Infinity;
 
@@ -253,7 +253,7 @@ function computeCityInternalBenchmark(
   }
 
   const st = closestStore.store;
-  const analogSummary = `Closest existing market analog: ${st.profile.storeName} (${st.profile.city}, ${st.profile.state}) — ${st.performanceTag}, ${st.operatingMarginPct ?? 'N/A'}% operating margin, ${st.rentPctOfRevenue ?? 'N/A'}% rent share, ${st.laborPctOfRevenue ?? 'N/A'}% labor share.`;
+  const analogSummary = `Most comparable existing store: ${st.profile.storeName} (${st.profile.city}, ${st.profile.state}) — ${st.performanceTag}, ${st.operatingMarginPct ?? 'Unavailable'}% operating margin, ${st.rentPctOfRevenue ?? 'Unavailable'}% rent share, ${st.laborPctOfRevenue ?? 'Unavailable'}% labor share.`;
 
   return {
     rentRatioVsStores,
